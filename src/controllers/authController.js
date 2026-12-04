@@ -9,7 +9,7 @@ export const registrar = async (req, res) => {
 
     } catch (error) {
         res.status(400).json({
-            mensaje: 'No se pudo registrar el usuario'
+            mensaje: error.message || 'No se pudo registrar el usuario'
         });
     }
 };

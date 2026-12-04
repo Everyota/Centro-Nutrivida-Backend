@@ -54,11 +54,11 @@ export const registrar = async (datos) => {
 
     // Verificar si el usuario ya existe
     if (repository.buscarPorCorreo(correoNormalizado)) {
-        throw new Error('No se pudo registrar el usuario');
+        throw new Error('No se pudo registrar el usuario: correo ya registrado');
     }
 
     if (repository.buscarPorRut(rutNormalizado)) {
-        throw new Error('No se pudo registrar el usuario');
+        throw new Error('No se pudo registrar el usuario: RUT ya registrado');
     }
 
     // Generar hash de la contraseña

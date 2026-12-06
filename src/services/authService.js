@@ -151,3 +151,6 @@ const validarRut = (rut) => {
 
     return dv === dvEsperado;
 };
+export const obtenerPerfil = (id) => {
+    return repository.buscarPorId(id);
+};

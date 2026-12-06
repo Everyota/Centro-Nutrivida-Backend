@@ -30,4 +30,9 @@ export const login = async (req, res) => {
         });
     }
 };
+export const perfil = (req, res) => {
+    // req.usuario lo dejó el middleware
+    const usuario = service.obtenerPerfil(req.usuario.id);
+    res.json(usuario);
+};
 

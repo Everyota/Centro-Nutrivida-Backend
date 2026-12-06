@@ -20,12 +20,9 @@ export const login = async (req, res) => {
     try {
         const { correo, password } = req.body;
 
-        const usuario = await service.iniciarSesion(
-            correo,
-            password
-        );
-
-        res.json(usuario);
+           // El servicio ahora devuelve { token, usuario }
+        const resultado = await service.iniciarSesion(correo, password);
+        res.json(resultado);
 
     } catch (error) {
         res.status(401).json({

@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import * as repository from '../repositories/usuariosRepository.js';
-
+import { generarToken } from '../utils/jwt.js';
 const SALT_ROUNDS = 12;
 
 export const registrar = async (datos) => {
@@ -115,8 +115,9 @@ export const iniciarSesion = async (correo, password) => {
         throw new Error('Credenciales incorrectas');
     }
 
-    // Retornar usuario sin contraseña
-    return repository.buscarPorId(usuario.id);
+    const usuarioSinPassword = repository.buscarPorId(usuario.id);
+    const token = generarToken(usuarioSinPassword);
+    return { token, usuario: usuarioSinPassword };
 };
 
 

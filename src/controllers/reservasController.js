@@ -25,7 +25,7 @@ export const obtenerPorId = (req, res) => {
 export const obtenerMisReservas = (req, res) => {
     try {
         const reservas = service.obtenerPorUsuario(
-            req.params.userId,
+            req.usuario.id,
         );
 
         res.json(reservas);

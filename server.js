@@ -8,6 +8,9 @@ import categoriasRoutes from './src/routes/categoriasRoutes.js';
 import serviciosRoutes from './src/routes/serviciosRoutes.js';
 import authRoutes from './src/routes/authRoutes.js';
 import reservasRoutes from './src/routes/reservasRoutes.js';
+import estadisticasRoutes from './src/routes/estadisticasRoutes.js';
+
+
 const app = express();
 // Permite leer el JSON que llega en las peticiones
 app.use(morgan('dev'));
@@ -20,6 +23,7 @@ app.use("/api/v1/categorias", categoriasRoutes);
 app.use("/api/v1/servicios", serviciosRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/reservas", reservasRoutes);
+app.use("/api/v1/estadisticas", estadisticasRoutes);
 app.listen(3000, () => {
     console.log("API en http://localhost:3000");
 });
